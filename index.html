@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+    <div class="container">
+
+        <h1>👨‍🏫Task Manager</h1>
+
+        <button id="Btn-1">🌟</button>
+
+        <!-- Task Form -->
+        <form id="taskForm">
+
+            <input type="text"
+                id="taskInput"
+               value="Default Task"
+              placeholder="Enter task title"
+             >
+            <select id="category">
+                <option value="Study">Study</option>
+                <option value="Work">Work</option>
+                <option value="Personal">Personal</option>
+            </select>
+
+            <button>Add Task</button>
+
+        </form>
+
+        <!-- Search -->
+        <input
+            type="text"
+            id="search"
+            placeholder="Search task..."
+        >
+
+        <!-- Counters -->
+        <div class="stats">
+            <h3>Completed : <span id="completedCount">0</span></h3>
+            <h3>Pending : <span id="pendingCount">0</span></h3>
+        </div>
+
+        <button id="clearAll">Clear All Tasks</button>
+
+        <!-- Task Container -->
+        <div id="taskContainer"></div>
+
+    </div>
+<!-- 
+    Event Propagation Demo  -->
+
+    <div id="grandparent">
+    👴 Grandparent
+
+    <div id="parent">
+        👨 Parent
+
+        <button id="childBtn">
+            👶 Child Button
+        </button>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
