@@ -1,7 +1,3 @@
-/* ==========================================
-            TASK MANAGER APP
-        Pure Vanilla JavaScript
-========================================== */
 
 const form = document.querySelector("#taskForm");
 const taskInput = document.querySelector("#taskInput");
@@ -21,40 +17,19 @@ const pendingCount =
 const clearAllBtn =
     document.querySelector("#clearAll");
 
-/* ==========================================
-            LOCAL STORAGE KEYS
-========================================== */
+
 
 const TASK_KEY = "tasks";
 const THEME_KEY = "theme";
 
-/* ==========================================
-            VALUE VS ATTRIBUTE
-========================================== */
-
-/*
-Property
-
-Returns current value.
-Changes when user types.
-*/
 
 console.log(taskInput.value);
 
-/*
-Attribute
-
-Returns original HTML value.
-Does not change while typing.
-*/
 
 console.log(
     taskInput.getAttribute("value")
 );
 
-/* ==========================================
-                APP START
-========================================== */
 
 document.addEventListener(
     "DOMContentLoaded",
@@ -71,9 +46,6 @@ function initializeApp() {
 
 }
 
-/* ==========================================
-            FORM SUBMISSION
-========================================== */
 
 form.addEventListener("submit", function (event) {
 
@@ -97,9 +69,6 @@ form.addEventListener("submit", function (event) {
 
 });
 
-/* ==========================================
-                CREATE TASK
-========================================== */
 
 function createTask(taskObj) {
 
@@ -120,7 +89,7 @@ function createTask(taskObj) {
     card.dataset.category =
         taskObj.category;
 
-    /* ---------- Title ---------- */
+
 
     const title =
         document.createElement("h3");
@@ -131,7 +100,7 @@ function createTask(taskObj) {
         )
     );
 
-    /* ---------- Category ---------- */
+
 
     const category =
         document.createElement("p");
@@ -142,7 +111,7 @@ function createTask(taskObj) {
         )
     );
 
-    /* ---------- Button Wrapper ---------- */
+
 
     const buttonGroup =
         document.createElement("div");
@@ -151,7 +120,7 @@ function createTask(taskObj) {
         "button-group"
     );
 
-    /* ---------- Edit ---------- */
+
 
     const editBtn =
         document.createElement("button");
@@ -160,7 +129,7 @@ function createTask(taskObj) {
 
     editBtn.classList.add("edit");
 
-    /* ---------- Complete ---------- */
+
 
     const completeBtn =
         document.createElement("button");
@@ -172,7 +141,6 @@ function createTask(taskObj) {
         "complete"
     );
 
-    /* ---------- Delete ---------- */
 
     const deleteBtn =
         document.createElement("button");
@@ -217,9 +185,7 @@ function createTask(taskObj) {
 
 }
 
-/* ==========================================
-            EVENT DELEGATION
-========================================== */
+
 
 taskContainer.addEventListener(
     "click",
@@ -232,7 +198,6 @@ taskContainer.addEventListener(
 
         if (!card) return;
 
-        /* Delete */
 
         if (
             event.target.classList.contains(
@@ -248,7 +213,6 @@ taskContainer.addEventListener(
 
         }
 
-        /* Complete */
 
         if (
             event.target.classList.contains(
@@ -260,7 +224,7 @@ taskContainer.addEventListener(
 
         }
 
-        /* Edit */
+
 
         if (
             event.target.classList.contains(
@@ -275,9 +239,7 @@ taskContainer.addEventListener(
     }
 );
 
-/* ==========================================
-            COMPLETE TASK
-========================================== */
+
 
 function toggleTaskStatus(card) {
 
@@ -300,9 +262,7 @@ function toggleTaskStatus(card) {
 
 }
 
-/* ==========================================
-                EDIT TASK
-========================================== */
+
 
 function editTask(card) {
 
@@ -338,9 +298,7 @@ function editTask(card) {
 
 }
 
-/* ==========================================
-                SEARCH TASK
-========================================== */
+
 
 searchInput.addEventListener(
     "input",
@@ -372,9 +330,7 @@ searchInput.addEventListener(
     }
 );
 
-/* ==========================================
-                CLEAR ALL
-========================================== */
+
 
 clearAllBtn.addEventListener(
     "click",
@@ -400,9 +356,7 @@ clearAllBtn.addEventListener(
     }
 );
 
-/* ==========================================
-            COUNTER UPDATE
-========================================== */
+
 
 function updateCounters() {
 
@@ -425,9 +379,7 @@ function updateCounters() {
 
 }
 
-/* ==========================================
-            SAVE TASKS
-========================================== */
+
 
 function saveTasks() {
 
@@ -466,9 +418,6 @@ function saveTasks() {
 
 }
 
-/* ==========================================
-            LOAD TASKS
-========================================== */
 
 function loadTasks() {
 
@@ -487,9 +436,6 @@ function loadTasks() {
 
 }
 
-/* ==========================================
-                THEME TOGGLE
-========================================== */
 
 themeBtn.addEventListener(
     "click",
@@ -521,9 +467,6 @@ function toggleTheme() {
 
 }
 
-/* ==========================================
-                LOAD THEME
-========================================== */
 
 function loadTheme() {
 
@@ -549,9 +492,6 @@ function loadTheme() {
 
 }
 
-/* ==========================================
-        ATTRIBUTE METHODS DEMO
-========================================== */
 
 const demo =
     document.createElement("div");
@@ -583,9 +523,7 @@ console.log(
     )
 );
 
-/* ==========================================
-            EVENT PROPAGATION
-========================================== */
+
 
 const grandparent =
     document.querySelector(
@@ -602,7 +540,7 @@ const child =
         "#childBtn"
     );
 
-/* Capturing */
+
 
 grandparent.addEventListener(
     "click",
@@ -631,17 +569,7 @@ child.addEventListener(
     true
 );
 
-/*
-Capturing Flow:
 
-Grandparent
-↓
-Parent
-↓
-Child
-*/
-
-/* Bubbling */
 
 grandparent.addEventListener(
     "click",
@@ -666,13 +594,3 @@ child.addEventListener(
             "Child Bubble"
         )
 );
-
-/*
-Bubbling Flow:
-
-Child
-↑
-Parent
-↑
-Grandparent
-*/
